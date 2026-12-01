@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  groups       ArisanGroup[]
+}
+
+model ArisanGroup {
+  id                 String   @id @default(cuid())
+  adminId            String
+  admin              User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  name               String
+  description        String?
+  publicSlug         String   @unique
+  publicEnabled      Boolean  @default(true)
+  publicPin          String?
+  allowPublicUpload  Boolean  @default(true)
+  contributionAmount Int
+  frequency          String   @default("monthly") // weekly | biweekly | monthly | custom
+  customIntervalDays Int?
+  drawMode           String   @default("spin_wheel") // spin_wheel | fixed_order
+  requirePaidToDraw  Boolean  @default(true)
+  lateFeeEnabled     Boolean  @default(false)
+  lateFeeAmount      Int      @default(0)
+  lateFeeType        String   @default("flat") // flat | per_day
+  gracePeriodDays    Int      @default(0)
+  bankInfoText       String?
+  waReminderTemplate String   @default("Halo {nama} 👋\nPengingat iuran *{grup}* untuk *{periode}*.\nNominal: *{nominal}*{denda}\nJatuh tempo: {jatuh_tempo}\n\nCek status & kirim bukti transfer di:\n{link_publik}\n\nTerima kasih! 🙏")
+  status             String   @default("active") // draft | active | completed | archived
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  members            Member[]
+  periods            Period[]
+}
+
+model Member {
+  id           String      @id @default(cuid())
+  groupId      String
+  group        ArisanGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  name         String
+  phoneWa      String?
+  fixedOrderNo Int?
+  hasWon       Boolean     @default(false)
+  status       String      @default("active") // active | inactive
+  notes        String?
+  createdAt    DateTime    @default(now())
+  payments     Payment[]
+  wonPeriods   Period[]    @relation("PeriodWinner")
+}
+
+model Period {
+  id                String      @id @default(cuid())
+  groupId           String
+  group             ArisanGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  periodNumber      Int
+  label             String
+  startDate         DateTime
+  dueDate           DateTime
+  winnerMemberId    String?
+  winner            Member?     @relation("PeriodWinner", fields: [winnerMemberId], references: [id], onDelete: SetNull)
+  drawnAt           DateTime?
+  payoutDelivered   Boolean     @default(false)
+  payoutDeliveredAt DateTime?
+  payoutProofUrl    String?
+  payoutNotes       String?
+  status            String      @default("open") // open | completed
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  payments          Payment[]
+
+  @@unique([groupId, periodNumber])
+}
+
+model Payment {
+  id              String    @id @default(cuid())
+  periodId        String
+  period          Period    @relation(fields: [periodId], references: [id], onDelete: Cascade)
+  memberId        String
+  member          Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  amountPaid      Int       @default(0)
+  lateFeeApplied  Int       @default(0)
+  paymentMethod   String    @default("transfer") // cash | transfer
+  status          String    @default("unpaid") // unpaid | pending_verification | paid | rejected
+  proofImageUrl   String?
+  notes           String?
+  rejectionReason String?
+  paidAt          DateTime?
+  verifiedAt      DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([periodId, memberId])
+}
