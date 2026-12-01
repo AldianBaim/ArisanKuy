@@ -26,7 +26,8 @@
 
 - **Framework:** Next.js 15 (App Router) + TypeScript
 - **Styling & Font:** Tailwind CSS + Lucide Icons + Google Font **Montserrat**
-- **Database & ORM:** SQLite lokal + Prisma ORM *(mudah dimigrasi ke PostgreSQL/Supabase)*
+- **Database & ORM:** PostgreSQL (Neon / Supabase) + Prisma ORM
+- **File Storage:** Vercel Blob (production) dengan fallback lokal `public/uploads/` (development)
 - **Autentikasi:** Email & Password (`bcryptjs` + JWT HTTP-only cookie via `jose`)
 - **Animasi & Export:** HTML5 Canvas, `canvas-confetti`, `jspdf`, `jspdf-autotable`, `xlsx`
 
@@ -44,10 +45,15 @@ npm install
 ```
 
 ### 3. Konfigurasi Environment (`.env`)
-Pastikan file `.env` sudah ada di root folder `arisankuy/`:
+Salin `.env.example` menjadi `.env` dan isi *connection string* PostgreSQL (Neon / Supabase / PostgreSQL lokal):
+```bash
+cp .env.example .env
+```
 ```env
-DATABASE_URL="file:./dev.db"
+DATABASE_URL="postgresql://user:password@host:5432/arisankuy?sslmode=require"
 JWT_SECRET="ganti-dengan-secret-acak-yang-aman"
+# Opsional di lokal (jika kosong, foto bukti otomatis disimpan ke public/uploads/)
+BLOB_READ_WRITE_TOKEN=""
 ```
 
 ### 4. Setup Database & Seed Data Demo
@@ -62,6 +68,41 @@ npm run dev
 ```
 
 Buka browser dan akses **http://localhost:3000**.
+
+---
+
+## ☁️ Deploy ke Production (Vercel + PostgreSQL + Vercel Blob)
+
+1. **Siapkan Database PostgreSQL Gratis:**
+   - Buat project baru di [Neon](https://neon.tech) atau [Supabase](https://supabase.com), lalu salin `DATABASE_URL` (connection string PostgreSQL).
+2. **Push Kode ke GitHub:**
+   ```bash
+   cd arisankuy
+   git init
+   git add .
+   git commit -m "Initial commit ArisanKuy"
+   git branch -M main
+   git remote add origin https://github.com/<username>/arisankuy.git
+   git push -u origin main
+   ```
+3. **Import ke Vercel:**
+   - Buka [vercel.com](https://vercel.com) → **Add New Project** → pilih repo `arisankuy`.
+   - Di menu **Environment Variables**, tambahkan:
+     - `DATABASE_URL` = *connection string PostgreSQL dari Neon/Supabase*
+     - `JWT_SECRET` = *string acak 32+ karakter* (buat dengan `openssl rand -base64 32`)
+   - Klik **Deploy**.
+4. **Aktifkan Vercel Blob (untuk Upload Foto Bukti Transfer):**
+   - Di Dashboard Project Vercel → tab **Storage** → **Create Database** → pilih **Blob** → hubungkan ke project `arisankuy`.
+   - Vercel otomatis menambahkan `BLOB_READ_WRITE_TOKEN` ke Environment Variables. Lakukan **Redeploy** agar token aktif.
+5. **Push Skema Tabel ke Database Production:**
+   Jalankan sekali dari terminal lokal Anda dengan `DATABASE_URL` production:
+   ```bash
+   DATABASE_URL="postgresql://..." npm run db:push
+   ```
+   *(Opsional)* Jika ingin mengisi akun & grup demo ke production:
+   ```bash
+   DATABASE_URL="postgresql://..." npm run db:seed
+   ```
 
 ---
 
