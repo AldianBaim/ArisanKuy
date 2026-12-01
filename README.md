@@ -1,5 +1,7 @@
 # ArisanKuy 🪙
 
+**Live Demo:** [https://arisankuy.vercel.app/](https://arisankuy.vercel.app/)
+
 **ArisanKuy** adalah aplikasi web pencatatan dan manajemen arisan digital yang **praktis, transparan, dan interaktif**. Dirancang khusus untuk pencatatan (tanpa fitur transaksi uang/payment gateway), sehingga Bandar dapat mencatat iuran dengan rapi sementara anggota cukup memantau lewat **Link Publik** tanpa perlu membuat akun.
 
 > **Catatan Penting:** ArisanKuy murni aplikasi pencatatan (*record-keeping*). Seluruh transfer dana dilakukan di luar aplikasi (tunai, transfer bank, atau e-wallet pribadi antar anggota dan Bandar).
@@ -106,13 +108,15 @@ Buka browser dan akses **http://localhost:3000**.
 
 ---
 
-## 🧪 Akun & Link Demo (Hasil Seed)
+## 🧪 Live Demo & Akun Uji Coba
+
+- **Website:** [https://arisankuy.vercel.app/](https://arisankuy.vercel.app/)
 
 | Jenis Akses | URL / Kredensial | Keterangan |
 | :--- | :--- | :--- |
-| **Login Admin** | `/login` — `admin@arisankuy.id` / `arisan123` | Akun Bandar pengelola 2 grup demo |
-| **Link Publik 1** | `/g/rt05-cempaka` | Arisan RT 05 Cempaka (Bulanan, Spin Wheel, tanpa PIN) |
-| **Link Publik 2** | `/g/divisi-tech` (PIN: `1234`) | Arisan Divisi Tech (Mingguan, Giliran Tetap, dengan PIN) |
+| **Login Admin** | [arisankuy.vercel.app/login](https://arisankuy.vercel.app/login) — `admin@arisankuy.id` / `arisan123` | Akun Bandar pengelola 2 grup demo |
+| **Link Publik 1** | [arisankuy.vercel.app/g/rt05-cempaka](https://arisankuy.vercel.app/g/rt05-cempaka) | Arisan RT 05 Cempaka (Bulanan, Spin Wheel, tanpa PIN) |
+| **Link Publik 2** | [arisankuy.vercel.app/g/divisi-tech](https://arisankuy.vercel.app/g/divisi-tech) (PIN: `1234`) | Arisan Divisi Tech (Mingguan, Giliran Tetap, dengan PIN) |
 
 ---
 

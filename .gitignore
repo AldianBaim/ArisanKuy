@@ -5,5 +5,7 @@ prisma/dev.db
 prisma/dev.db-journal
 public/uploads/*
 !public/uploads/.gitkeep
-.env.local
+.env
+.env.*
+!.env.example
 .DS_Store
