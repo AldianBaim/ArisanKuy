@@ -47,8 +47,9 @@ export default function OpenGraphImage() {
           >
             AK
           </div>
-          <div style={{ fontSize: "40px", fontWeight: 800 }}>
-            Arisan<span style={{ color: "#fde68a" }}>Kuy</span>
+          <div style={{ display: "flex", fontSize: "40px", fontWeight: 800 }}>
+            <span>Arisan</span>
+            <span style={{ color: "#fde68a" }}>Kuy</span>
           </div>
         </div>
 
